@@ -1,0 +1,60 @@
+JDBC(Java Database Connectivity)
+	Java와 RDB간의 연결을 위한 기술
+
+소프트웨어 디자인 설계 패턴		패턴이란 똑같은게 반복된다는 뜻
+	
+- MVC 패턴			우리는 MVC패턴으로 설계할거야.
+
+디비와 자바는 구조가 달라. 그래서 우리가 맞춰줘야 해.
+
+	M(Model): 테이블에서 조회된 결과 값을 담기 위한 변수들이 선언된 클래스.
+		- 클래스명 뒤에 VO 또는 DTO 를 붙여준다.
+		- VO(Value Object): 테이블을 보고 그대로 만든 객체
+				단일 테이블을 조회할때.
+		- DTO(Data Transfer Object): 화면에 결과를 한번에 묶어서 전달할 객체
+				여러 테이블을 조회할때.
+	V(View): 사용자에게 보여질 화면을 구성하는 부분
+
+	C(Controller): JSP 배울때 공부하자
+		- Controller에 작성되는 코드가 길어지기 때문에 DBMS SQL문 관련 코드만 따로 분리한다.
+		이렇게 분리한 SQL문 코드는 DAO라는 클래스에 분리함.
+		- DAO(Data Access Object): CRUD 기능(메소드)만 모아 놓은 객체.
+		- 조회 결과는 보통 VO 또는 DTO에 담겨서 리턴된다.
+
+자바에서 VO를 보면 테이블을 알수있고
+DAO의 메소드를 보면 CRUD sql문을 알 수 있다.
+
+이제 앞으로는 JAVA로 VO, DAO를 만들어서 데이터를 만든다.
+
+회원 테이블
+번호	이메일	이름
+1	a	b
+2	x	y
+
+의 정보를 자바에서 받아야해요. 그럼 어떻게 받을 준비를 할까?
+일단 테이블 컬럼의 개수만큼 자바 클래스에서 필드를 만든다.
+
+class Member {
+	long id;
+	String email;   (varchar, date, datetime, enum 도 String으로 받는다.)
+	String name;	
+}
+
+이런식으로 함.
+
+Member라는 클래스의 역할은 모델객체 임 근데 앞으로 볼 클래스 역할을 우리가 어떻게 구분해
+클래스 이름뒤에 VO를 붙여서 구분해주자 -> 앞으로 본 클래스 뒤에 VO 가 있으면 모델객체구나~
+
+
+
+
+
+
+
+
+
+
+
+
+
+

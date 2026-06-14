@@ -1,0 +1,4 @@
+for (Book book : DBConnecter.books) {
+
+} 는 뒤부터 보자. 뒤의 저장공간은 static이라 클래스이름에 점찍어서 가져왔지만 그런거 아니면 books
+  저장공간의 요소들을 Book 타입(저장공간도 Book타입임) 변수 book 에 집어넣어서 for문을 실행함
